@@ -1,0 +1,10 @@
+set number relativenumber
+let &t_SI = "\e[6 q"
+let &t_EI = "\e[2 q"
+
+" Optional: Reset cursor to terminal default when exiting Vim
+augroup ResetCursorOnExit
+  autocmd!
+  autocmd VimLeave * silent !echo -ne "\e[0 q"
+augroup END
+

@@ -1,0 +1,123 @@
+* {
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgba(43, 48, 59, 0.5);
+    border-bottom: 3px solid rgba(100, 114, 125, 0.5);
+    color: #ffffff;
+}
+
+/* Left side: same as before */
+button {
+    box-shadow: inset 0 -3px transparent;
+    border: none;
+    border-radius: 0;
+}
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: #ffffff;
+}
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+#workspaces button.active {
+    background-color: #64727d;
+    box-shadow: inset 0 -3px #ffffff;
+}
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+}
+#window {
+    margin: 0 4px;
+}
+
+/* Right side */
+#pulseaudio,
+#backlight,
+#network,
+#cpu,
+#power-profiles-daemon,
+#battery,
+#clock,
+#tray,
+#custom-notification,
+#custom-power {
+    padding: 0 10px;
+    color: #ffffff;
+    background-color: transparent;
+}
+#pulseaudio:hover,
+#backlight:hover,
+#network:hover,
+#cpu:hover,
+#power-profiles-daemon:hover,
+#battery:hover,
+#clock:hover,
+#custom-notification:hover,
+#custom-power:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Brightness slider */
+#backlight-slider {
+    padding: 0 10px 0 4px;
+}
+#backlight-slider slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -4px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: none;
+    background: #ffffff;
+}
+#backlight-slider trough {
+    min-width: 110px;
+    min-height: 6px;
+    border: none;
+    border-radius: 3px;
+    background: #64727d;
+}
+#backlight-slider highlight {
+    min-height: 6px;
+    border: none;
+    border-radius: 3px;
+    background: #ffffff;
+}
+
+/* Color only when something needs attention */
+#network.disconnected,
+#battery.warning:not(.charging) {
+    color: #f0932b;
+}
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    background-color: #eb4d4b;
+}
+#battery.charging {
+    color: #7bd88f;
+}
+
+/* Power menu and tooltips */
+menu,
+tooltip {
+    background-color: #2b303b;
+    border: 1px solid #64727d;
+    border-radius: 8px;
+}
+menu,
+tooltip label {
+    color: #ffffff;
+}
+menuitem {
+    padding: 6px 14px;
+}
+menuitem:hover {
+    background-color: #64727d;
+}
+menuitem:disabled {
+    color: #9aa5b1;
+}

@@ -1,0 +1,136 @@
+{
+  "height": 30,
+  "spacing": 0,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-right": [
+    "pulseaudio",
+    "backlight",
+    "network",
+    "cpu",
+    "power-profiles-daemon",
+    "battery",
+    "clock",
+    "tray",
+    "custom/notification",
+    "custom/power",
+  ],
+
+  // Left side: same as before
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "warp-on-scroll": false,
+    "format": "{name}: {icon}",
+    "format-icons": {
+      "urgent": "\uf06a",
+      "active": "\uf192",
+      "default": "\uf111",
+    },
+  },
+
+  // Click: mixer. Right-click: mute mic. Scroll: volume.
+  "pulseaudio": {
+    "format": "{icon} {volume}%  {format_source}",
+    "format-muted": "\uf026 muted  {format_source}",
+    "format-source": "\uf130 {volume}%",
+    "format-source-muted": "\uf131 muted",
+    "format-icons": {
+      "headphone": "\uf025",
+      "headset": "\uf025",
+      "default": ["\uf026", "\uf027", "\uf028"],
+    },
+    "on-click": "pkill pavucontrol || pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+  },
+
+  // Click: slider popup. Scroll: brightness.
+  "backlight": {
+    "format": "\uf185 {percent}%",
+    "on-scroll-up": "brightnessctl -q -e4 -n2 set 2%+",
+    "on-scroll-down": "brightnessctl -q -e4 -n2 set 2%-",
+    "tooltip": false,
+    "on-click": "pkill zenity || zenity --scale --title=Brightness --text=Brightness --min-value=5 --max-value=100 --value=$(brightnessctl -m | cut -d, -f4 | tr -d %) --print-partial | while read v; do brightnessctl -q set $v%; done",
+  },
+
+  // Click: Wi-Fi picker. Hover: IP details.
+  "network": {
+    "format-wifi": "\uf1eb {essid}",
+    "format-ethernet": "\uf0e8 wired",
+    "format-linked": "\uf0e8 no IP",
+    "format-disconnected": "\uf1eb offline",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-disconnected": "Not connected",
+    "on-click": "pkill -x nmtui || kitty --class waybar-popup nmtui",
+  },
+
+  // Click: btop
+  "cpu": {
+    "format": "\uf2db {usage}%",
+    "on-click": "pkill -x btop || kitty --class waybar-popup btop",
+  },
+
+  // Click: next power profile
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip": true,
+    "tooltip-format": "Power profile: {profile}",
+    "format-icons": {
+      "default": "\uf0e7",
+      "performance": "\uf0e7",
+      "balanced": "\uf24e",
+      "power-saver": "\uf06c",
+    },
+  },
+
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "\uf0e7 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+  },
+
+  "clock": {
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "{:%Y-%m-%d}",
+  },
+
+  "tray": { "spacing": 10 },
+
+  // Click: notification panel. Right-click: do not disturb.
+  "custom/notification": {
+    "format": "{icon} {text}",
+    "format-icons": {
+      "none": "\uf0f3",
+      "notification": "\uf0f3",
+      "dnd-none": "\uf1f6",
+      "dnd-notification": "\uf1f6",
+      "inhibited-none": "\uf0f3",
+      "inhibited-notification": "\uf0f3",
+      "dnd-inhibited-none": "\uf1f6",
+      "dnd-inhibited-notification": "\uf1f6",
+    },
+    "tooltip": false,
+    "return-type": "json",
+    "escape": true,
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+  },
+
+  "custom/power": {
+    "format": "\u23fb",
+    "tooltip": false,
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/power_menu.xml",
+    "menu-actions": {
+      "lock": "loginctl lock-session",
+      "logout": "hyprctl dispatch 'hl.dsp.exit()'",
+      "reboot": "systemctl reboot",
+      "shutdown": "systemctl poweroff",
+    },
+  },
+}
