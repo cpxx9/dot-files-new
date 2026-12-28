@@ -13,6 +13,7 @@
     "clock",
     "tray",
     "custom/notification",
+    "idle_inhibitor",
     "custom/power",
   ],
 
@@ -132,5 +133,14 @@
       "reboot": "systemctl reboot",
       "shutdown": "systemctl poweroff",
     },
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "AWAKE",
+      "deactivated": "auto",
+    },
+    "tooltip-format-activated": "Staying awake",
+    "tooltip-format-deactivated": "Normal idle timeout",
   },
 }

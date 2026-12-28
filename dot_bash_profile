@@ -1,0 +1,9 @@
+#
+# ~/.bash_profile
+#
+
+export HYPRSHOT_DIR="$HOME/Pictures/screenshots"
+
+export PATH="$HOME/bin:$PATH"
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc

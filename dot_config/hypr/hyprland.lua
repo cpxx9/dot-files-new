@@ -408,3 +408,17 @@ hl.window_rule({
     float = true,
     center = true
 })
+
+-- Super + G: toggle gaps, borders and rounded corners
+local gapless = false
+hl.bind(mainMod .. " + G", function()
+    if gapless then
+        hl.dispatch(hl.dsp.reload_config())
+    else
+        gapless = true
+        hl.config({
+            general = { gaps_in = 0, gaps_out = 0, border_size = 0 },
+            decoration = { rounding = 0 }
+        })
+    end
+end)
