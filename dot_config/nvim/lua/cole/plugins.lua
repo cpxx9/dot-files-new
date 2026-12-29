@@ -14,6 +14,7 @@ require("lazy").setup({
   require("cole.plugins.harpoon"),
   require("cole.plugins.tmux-navigator"),
   require("cole.plugins.vimux"),
+  require("cole.plugins.vim-test"),
   require("cole.plugins.treesitter"),
   require("cole.plugins.conform"),
   require("cole.plugins.completion"),
