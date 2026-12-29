@@ -69,6 +69,7 @@ postgresql
 power-profiles-daemon
 powertop
 prettier
+ripgrep
 sddm
 sof-firmware
 steam
@@ -99,4 +100,5 @@ wofi
 wpa_supplicant
 xdg-desktop-portal-hyprland
 yay
+zenity
 zram-generator
