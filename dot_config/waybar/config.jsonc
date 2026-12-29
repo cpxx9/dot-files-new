@@ -7,6 +7,7 @@
     "pulseaudio",
     "backlight",
     "network",
+    "bluetooth",
     "cpu",
     "power-profiles-daemon",
     "battery",
@@ -64,6 +65,18 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
     "tooltip-format-disconnected": "Not connected",
     "on-click": "pkill -x nmtui || kitty --class waybar-popup nmtui",
+  },
+
+  "bluetooth": {
+    "format": "\uf294",
+    "format-disabled": "\uf294 off",
+    "format-off": "\uf294 off",
+    "format-connected": "\uf294 {device_alias}",
+    "tooltip-format": "No devices connected",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "pkill -x blueman-manager || blueman-manager",
+    "on-click-right": "rfkill toggle bluetooth",
   },
 
   // Click: btop
