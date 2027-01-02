@@ -17,7 +17,11 @@ map("n", "<leader>Y", [["+Y]])
 map({ "n", "v" }, "<leader>d", [["_d]]) -- delete without yanking
 
 map("i", "<C-c>", "<Esc>")
-map("n", "Q", "<nop>")
+map("n", "<C-n>", "1Q*")
+map("n", "<Esc>", function() -- drop the extra cursors
+	local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end)
 
 -- quickfix list: ]q / [q are built in; <C-j>/<C-k> move between panes
 
